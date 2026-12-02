@@ -44,34 +44,28 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 public final class SeleniteSkiesCommands {
 
-    /**
-     * Registers all Selenite Skies commands.
-     */
+     // Registers all Selenite Skies commands.
     public static void registerCommands(RegisterCommandsEvent event) {
 
         event.getDispatcher().register(
                 Commands.literal("seleniteskies")
 
-                        // Display help when no subcommand is supplied.
                         .executes(context ->
                                 showHelp(context.getSource())
                         )
 
-                        // General dimension information.
                         .then(Commands.literal("info")
                                 .executes(context ->
                                         showInfo(context.getSource())
                                 )
                         )
 
-                        // Sky access diagnostics.
                         .then(Commands.literal("sky")
                                 .executes(context ->
                                         checkSky(context.getSource())
                                 )
                         )
 
-                        // Real lightning diagnostics.
                         .then(Commands.literal("lightning")
                                 .requires(source -> source.hasPermission(2))
                                 .executes(context ->
@@ -97,9 +91,7 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Displays the available commands and their usage.
-     */
+     // Displays the available commands and their usage.
     private static int showHelp(CommandSourceStack source) {
 
         source.sendSuccess(
@@ -149,9 +141,7 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Displays information about the player's current dimension.
-     */
+     // Displays information about the player's current dimension.
     private static int showInfo(CommandSourceStack source)
             throws CommandSyntaxException {
 
@@ -173,15 +163,12 @@ public final class SeleniteSkiesCommands {
         boolean virtualThunderEnabled =
                 VirtualThunder.isVirtualThunderEnabled(level);
 
-        // Read the actual weather state, bypassing the Level Mixin.
         boolean actualThunder =
                 level.getLevelData().isThundering();
 
-        // Read Minecraft's Level method.
         boolean nativeThunder =
                 level.isThundering();
 
-        // Read Selenite Skies' own thunder calculation.
         boolean thunder =
                 VirtualThunder.hasThunder(level);
 
@@ -239,15 +226,7 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /**
-     * Checks sky access at the block space being looked at.
-     *
-     * The position immediately adjacent to the face of the targeted block is checked, rather than the targeted block itself.
-     *
-     * This avoids treating the block being looked at as an obstruction when the player is looking down at a surface.
-     *
-     * If the player is not looking at a block within 8 blocks, their current position is checked instead.
-     */
+     // Checks sky access at the block space being looked at.
     private static int checkSky(CommandSourceStack source)
             throws CommandSyntaxException {
 
@@ -265,7 +244,6 @@ public final class SeleniteSkiesCommands {
 
             targetBlockPosition = blockHit.getBlockPos();
 
-            // Check the space on the side of the block facing the player.
             position = targetBlockPosition.relative(
                     blockHit.getDirection()
             );
@@ -293,7 +271,6 @@ public final class SeleniteSkiesCommands {
         boolean thunder =
                 VirtualThunder.hasThunder(level);
 
-        // Determine which system provides thunder.
         String thunderSource;
 
         if (virtualThunderEnabled) {
@@ -307,7 +284,6 @@ public final class SeleniteSkiesCommands {
             thunderSource = "Vanilla";
         }
 
-        // Display the position being checked.
         sendLine(
                 source,
                 "Checking: ",
@@ -322,7 +298,6 @@ public final class SeleniteSkiesCommands {
                 ChatFormatting.GRAY
         );
 
-        // Show the targeted block separately when applicable.
         if (targetBlockPosition != null) {
 
             sendLine(
@@ -340,7 +315,6 @@ public final class SeleniteSkiesCommands {
             );
         }
 
-        // Report sky access and its source.
         String skySource = virtualSkyEnabled
                 ? "Selenite Skies"
                 : "Vanilla";
@@ -355,7 +329,6 @@ public final class SeleniteSkiesCommands {
                         : ChatFormatting.RED
         );
 
-        // Report the current thunder state.
         sendLine(
                 source,
                 "Thunder / Lightning: ",
@@ -366,9 +339,8 @@ public final class SeleniteSkiesCommands {
                         : ChatFormatting.RED
         );
 
-        /*
-        * Provide obstruction or source-block information.
-        */
+
+        // Provide obstruction or source-block information.
         if (virtualSkyEnabled) {
 
             VirtualSky.SkyAccessReport report =
@@ -393,9 +365,7 @@ public final class SeleniteSkiesCommands {
         return Command.SINGLE_SUCCESS;
     }
 
-        /*
-        * Displays the detailed virtual sky report.
-        */
+        // Displays the detailed virtual sky report.
         private static void displayVirtualSkyDetails(
                 CommandSourceStack source,
                 ServerLevel level,
@@ -486,9 +456,8 @@ public final class SeleniteSkiesCommands {
         }
 
 
-        /*
-        * Displays obstruction information using vanilla sky visibility.
-        */
+
+        // Displays obstruction information using vanilla sky visibility.
         private static void displayVanillaSkyDetails(
                 CommandSourceStack source,
                 ServerLevel level,
@@ -541,14 +510,8 @@ public final class SeleniteSkiesCommands {
         }
 
 
-    /**
-     * Finds the first vanilla sky obstruction above a position.
-     *
-     * This method is only used when virtual sky is disabled.
-     *
-     * It searches upward until vanilla reports that sky is visible.
-     * The block immediately below that position is considered the obstruction.
-     */
+     // Finds the first vanilla sky obstruction above a position.
+     // This method is only used when virtual sky is disabled.
     private static BlockPos findVanillaObstruction(
             Level level,
             BlockPos position
@@ -579,14 +542,11 @@ public final class SeleniteSkiesCommands {
             }
         }
 
-        // Vanilla never found a position with direct sky visibility.
         return null;
     }
 
 
-    /*
-     * Attempts to strike the block currently being looked at.
-     */
+     // Attempts to strike the block currently being looked at.
     private static int strikeLookedAtBlock(CommandSourceStack source)
             throws CommandSyntaxException {
 
@@ -652,9 +612,7 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Attempts to strike a specified entity.
-     */
+    // Attempts to strike a specified entity.    
     private static int strikeEntity(
             CommandSourceStack source,
             Entity target
@@ -706,9 +664,7 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Sends a help command line.
-     */
+     // Sends a help command line.
     private static void sendHelpLine(
             CommandSourceStack source,
             String command,
@@ -727,9 +683,6 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Sends a colored information line.
-     */
     private static void sendLine(
             CommandSourceStack source,
             String label,
@@ -748,9 +701,6 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Sends a boolean value with appropriate coloring.
-     */
     private static void sendBoolean(
             CommandSourceStack source,
             String label,
@@ -766,9 +716,6 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Gets the registry ID of a block at a position.
-     */
     private static String getBlockId(
             ServerLevel level,
             BlockPos position
@@ -780,9 +727,6 @@ public final class SeleniteSkiesCommands {
     }
 
 
-    /*
-     * Formats a block position.
-     */
     private static String formatPosition(BlockPos position) {
 
         return position.getX() + ", "

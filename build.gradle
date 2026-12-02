@@ -124,18 +124,18 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-dependencies {
+//dependencies {
     // Local development-only mods.
-    localRuntime files(
-        "libs/create-1.21.1-6.0.10.jar",
-        "libs/create-enchantment-industry-2.4.2.jar",
-        "libs/CreateDragonsPlus-1.11.9.jar"
-    )
+//    localRuntime files(
+//        "libs/create-1.21.1-6.0.10.jar"
+//        "libs/create-enchantment-industry-2.4.2.jar",
+//        "libs/CreateDragonsPlus-1.11.9.jar"
+//    )
 
-    // Create runtime libraries.
-    localRuntime "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
-    localRuntime "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6"
-}
+//     Create runtime libraries.
+//    localRuntime "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
+//    localRuntime "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6"
+//}
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.

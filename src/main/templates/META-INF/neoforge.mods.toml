@@ -59,7 +59,9 @@ All without modifying a dimension's underlying properties.
 [[mixins]]
 config="selenite_skies.mixins.json"
 [[mixins]]
-config = "selenite_skies.compat.mixins.json"
+config="selenite_skies.cei.mixins.json"
+# Added at recommendation of McArdellje
+requiredMods=["create_enchantment_industry"]
 
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
@@ -93,6 +95,7 @@ config = "selenite_skies.compat.mixins.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
