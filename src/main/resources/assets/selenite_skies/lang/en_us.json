@@ -1,0 +1,31 @@
+{
+  "selenite_skies.config.section.virtual_sky": "Virtual Sky",
+  "selenite_skies.config.section.virtual_sky.tooltip": "Configure virtual sky access and its behavior.",
+
+  "selenite_skies.config.virtual_sky.dimensions": "Virtual Sky Dimensions",
+  "selenite_skies.config.virtual_sky.dimensions.tooltip": "Dimensions where Selenite Skies provides virtual sky access.",
+
+  "selenite_skies.config.virtual_sky.source_blocks": "Virtual Sky Source Blocks",
+  "selenite_skies.config.virtual_sky.source_blocks.tooltip": "Blocks that grant virtual sky access to positions beneath them.",
+
+  "selenite_skies.config.section.fluid_obstruction": "Fluid and Powdered Snow Obstruction",
+  "selenite_skies.config.section.fluid_obstruction.tooltip": "Configure whether fluids and powdered snow obstruct sky access.",
+
+  "selenite_skies.config.fluid_obstruction.enabled": "Fluids and Powdered Snow Obstruct Sky Access",
+  "selenite_skies.config.fluid_obstruction.enabled.tooltip": "When enabled, fluids and powdered snow obstruct sky access like vanilla. When disabled, they are ignored during sky access checks.",
+
+  "selenite_skies.config.fluid_obstruction.dimensions": "Fluid Obstruction Dimensions",
+  "selenite_skies.config.fluid_obstruction.dimensions.tooltip": "Dimensions affected by the fluid and powdered snow obstruction setting.",
+
+  "selenite_skies.config.fluid_obstruction.dimension_mode": "Fluid Obstruction Dimension Mode",
+  "selenite_skies.config.fluid_obstruction.dimension_mode.tooltip": "Choose whether the configured dimensions are treated as a blacklist or whitelist.",
+
+  "selenite_skies.config.section.virtual_thunder": "Virtual Thunder",
+  "selenite_skies.config.section.virtual_thunder.tooltip": "Configure which dimensions are considered to have thunder.",
+
+  "selenite_skies.config.virtual_thunder.dimensions": "Virtual Thunder Dimensions",
+
+  "selenite_skies.configuration.title": "Selenite Skies Configuration",
+  "selenite_skies.configuration.section.selenite.skies.server.toml": "Selenite Skies Server Configuration",
+  "selenite_skies.configuration.section.selenite.skies.server.toml.title": "Selenite Skies Server Configuration"
+}

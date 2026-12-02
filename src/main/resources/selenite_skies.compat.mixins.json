@@ -1,0 +1,12 @@
+{
+    "required": false,
+    "minVersion": "0.8",
+    "package": "com.fryoknight.selenite_skies.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": [
+        "BlazeExperienceBlockEntityMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
