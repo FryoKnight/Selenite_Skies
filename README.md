@@ -33,11 +33,11 @@ Fluid and Powdered Snow Obstruction is On by default to match vanilla Minecraft'
 
 
 ## Commands
-`/seleniteskies` - Displays command help.
-`/seleniteskies info` - Displays dimension, position, sky, and thunder information.
-`/seleniteskies sky` - Inspects sky access and nearby obstructions.
-`/seleniteskies lightning` - Strikes the block being looked at.
-`/seleniteskies lightning entity <target>` - Strikes a specified entity.
+- `/seleniteskies` - Displays command help.
+- `/seleniteskies info` - Displays dimension, position, sky, and thunder information.
+- `/seleniteskies sky` - Inspects sky access and nearby obstructions.
+- `/seleniteskies lightning` - Strikes the block being looked at.
+- `/seleniteskies lightning entity <target>` - Strikes a specified entity.
 
 
 ## License
