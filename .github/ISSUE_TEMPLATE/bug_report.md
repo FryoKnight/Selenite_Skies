@@ -1,38 +1,95 @@
----
-name: Bug report
-about: Create a report to help us improve
-title: ''
-labels: ''
-assignees: ''
+name: Issue Report
+description: Report something that isn't working correctly in Selenite Skies.
+title: "[Issue]: "
+labels:
+  - issue
 
----
+body:
+  - type: checkboxes
+    id: existing-issues
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked existing issues to make sure this hasn't already been reported.
+          required: true
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+  - type: input
+    id: mod-version
+    attributes:
+      label: Selenite Skies Version
+      description: Which version of Selenite Skies are you using?
+      placeholder: "Example: 1.0.0"
+    validations:
+      required: true
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+  - type: input
+    id: neoforge-version
+    attributes:
+      label: NeoForge Version
+      placeholder: "Example: 21.1.262"
+    validations:
+      required: true
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: Where did you encounter this issue?
+      options:
+        - Singleplayer
+        - Dedicated Server
+        - Both
+    validations:
+      required: true
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Issue
+      description: Explain what happened and what went wrong.
+      placeholder: Describe the issue here...
+    validations:
+      required: true
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Provide the steps needed to reproduce the issue.
+      placeholder: |
+        1. Load into a world...
+        2. Configure...
+        3. Perform...
+        4. Observe the issue...
+    validations:
+      required: true
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: false
 
-**Additional context**
-Add any other context about the problem here.
+  - type: textarea
+    id: additional-mods
+    attributes:
+      label: Other Mods and Modpacks
+      description: |
+        Are you using other mods or a modpack?
+        Please list anything that might be relevant.
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and Crash Reports
+      description: |
+        Attach your latest.log or crash report if available.
+        You can drag and drop files into this field.
+        Please remove any personal information before uploading.
+      placeholder: Paste relevant log information here, or attach a file.
+    validations:
+      required: false
