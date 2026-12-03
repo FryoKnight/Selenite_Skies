@@ -1,0 +1,50 @@
+name: Feature Request
+description: Suggest a new feature or improvement for Selenite Skies.
+title: "[Suggestion]: "
+labels:
+  - enhancement
+
+body:
+  - type: checkboxes
+    id: existing-requests
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked existing issues to make sure this feature hasn't already been suggested.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What Would This Feature Solve?
+      description: Describe the problem or limitation that this feature would address.
+      placeholder: Explain the problem or limitation...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe Your Proposed Feature
+      description: Explain what you would like Selenite Skies to do.
+      placeholder: Describe your proposed feature...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Have you considered any alternative solutions?
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: |
+        Add any additional information, examples, screenshots,
+        or references that might help explain your suggestion.
+    validations:
+      required: false
