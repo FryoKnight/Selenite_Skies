@@ -1,4 +1,5 @@
-# Selenite Skies
+<img src="https://cdn.modrinth.com/data/cached_images/0198185e89cf4ad194165e498ffbc08e5da05e8b.png">
+
 **Bring the sky to dimensions that were never meant to have one.**
 
 Selenite Skies is a NeoForge mod that adds configurable virtual sky access and thunderstorms to dimensions that would otherwise lack them.
@@ -51,5 +52,4 @@ I am open to suggestions for relevant features or compatibilities for this mod. 
 
 
 ## Downloads
-*None yet.* :'( 
-But working on it!
+[<img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/curseforge_vector.svg">](https://www.curseforge.com/minecraft/mc-mods/selenite-skies)
