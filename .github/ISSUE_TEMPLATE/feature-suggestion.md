@@ -2,7 +2,7 @@
 name: Feature Suggestion
 about: Suggest a new feature or improvement for Selenite Skies.
 title: "[Suggestion]: "
-labels: enhancement
+labels: feature
 assignees: ''
 
 ---
